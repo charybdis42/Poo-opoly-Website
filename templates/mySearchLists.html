@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Poo-Opoly</title>
+    <link rel="icon" href="{{ url_for('static', filename='app.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> <!--css stylesheet-->
+</head>
+
+<body>
+    <div id="top-banner">
+        <img src="{{ url_for('static', filename='app.ico') }}" height="100%" id="homeButton">
+        <h1> My Search Lists </h1>
+        <button id="searchMyListButton"></button>
+
+    </div>
+
+    <hr>
+
+    <div>
+        <div id="mainTableContainer" data-trash="{{ url_for('static', filename='red-trash-can-icon.png') }}">
+            <div class="table-container left">
+                <table id="myListTable">
+                    <thead id="main-table-header">
+                        <tr>
+                            <th>List Name</th>
+                            <th>Items</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-container right">
+                <table id="createListTable">
+                    <thead id="main-table-header">
+                        <tr>
+                            <th>Create/ Edit List</th>
+                        </tr>
+                    </thead>
+                    <tbody id>
+                        <tr>
+                            <td>
+                                <input type="text"
+                                    placeholder="The name of your list. Make sure to give your lists unique names "
+                                    id="listNameInput" style="width: 80%;">
+                            </td>
+                        </tr>
+                        <tr id="listItemsRow">
+                            <td>
+                                <!-- <input type="text" id="listItemsInput" placeholder="Format like this: eggs, chocolate, bread, peanut butter" > -->
+                                <textarea type="text" id="listItemsInput"
+                                    placeholder="Format like this:&#10 eggs, chocolate, bread, peanut butter"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><button id="addListButton">Done!</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    <script src="{{ url_for('static', filename='homeButton.js') }}"></script>
+    <script src="{{ url_for('static', filename='myLists.js') }}"></script>
+
+</body>
+
+</html>

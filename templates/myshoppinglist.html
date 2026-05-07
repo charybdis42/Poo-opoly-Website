@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Poo-Opoly</title>
+    <link rel="icon" href="{{ url_for('static', filename='app.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> <!--css stylesheet-->
+</head>
+
+<body>
+    <div id="top-banner">
+        <img src="{{ url_for('static', filename='app.ico') }}" height="100%" id="homeButton">
+        <h1 id="My Shopping List"></h1>
+    </div>
+    
+    
+    <hr>
+
+    <div id="main-table-container"  data-trash="{{ url_for('static', filename='red-trash-can-icon.png') }}">
+        <table id="shoppingTable">
+            <thead id="main-table-header">
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantifier</th>
+                    <th>Discount</th>
+                    <th>Supermarket</th>
+                    <th>Delete</th> 
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- rows will be inserted here -->
+            </tbody>
+    </div>
+    </table>
+
+    <script src="{{ url_for('static', filename='homeButton.js') }}"></script>
+    <script src="{{ url_for('static', filename='myShoppingListPage.js') }}"></script>
+</body>
+
+</html>

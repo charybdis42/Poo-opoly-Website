@@ -1,0 +1,237 @@
+html,
+body {
+    font-family: 'Fredoka One', sans-serif;
+}
+
+body {
+    background-color: rgb(250, 250, 240);
+    overflow: hidden;
+    cursor: url("/static/poo.png") 16 16, auto;
+    /* 16 16 = hotspot */
+}
+
+button {
+    /* '>*' gets all the children of its parent*/
+    background-color: rgb(249, 249, 151);
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 18px;
+}
+
+button:not(.hoverButton):hover {
+    background-color: rgb(250, 222, 63);
+    transition: linear 0.3s;
+    scale: 1.15;
+    /* cursor: url("Images/inkyPawRotate.png"), pointer;  */
+}
+
+#top-banner,
+#second-banner {
+    display: flex;
+    gap: 1vw;
+    padding: 10px;
+    align-items: center;
+}
+
+#modeSelect,
+#mode {
+    margin-left: auto;
+    font-size: 18px;
+}
+
+.widgets:hover{
+    transition: linear 0.3s;
+    scale: 1.05;
+}
+
+.imgDiv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hoverButtonWrapper {
+    position: absolute;
+    z-index: 9999;
+}
+
+.hoverButton {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+}
+
+#top-banner {
+    height: 10vh;
+    top: 0px;
+    display: flex;
+}
+
+#homeButton {
+    border-radius: 10px;
+    border: 2px solid black;
+    height: 12vh;
+}
+
+#homeButton:hover {
+    /*applies to each child individually*/
+    transition: ease 0.7s;
+    translate: 5px;
+    /* cursor: url("Images/inkyPawRotate.png"), pointer;  */
+}
+
+input {
+    font-size: 18px;
+    /* larger text inside */
+    padding: 10px 12px;
+    /* more space inside */
+}
+
+textarea {
+    font-size: 18px;
+    /* bigger text for typing */
+    padding: 10px;
+    /* more space inside */
+    width: 100%;
+    /* optional, full width */
+    height: 150px;
+    /* optional, set height */
+}
+
+#homeButton,
+#productButton,
+#priceButton,
+#discountButton,
+#supermarketButton,
+button {
+    cursor: pointer;
+}
+
+#homeButton:hover,
+#productButton:hover,
+#priceButton:hover,
+#discountButton:hover,
+#supermarketButton:hover {
+    cursor: pointer;
+    background-color: rgb(250, 222, 63);
+    transition: linear 0.3s;
+}
+
+table {
+    width: 100%
+        /*100 percent of its parent div*/
+        /* margin: 20px 0; */
+}
+
+#main-table-container {
+    height: 75vh;
+    border: 1px solid black;
+    position: relative;
+    overflow-y: scroll;
+    overflow-x: hidden;
+}
+
+
+table th,
+table td {
+    border: 1px solid #ccc;
+    /* subtle borders */
+    padding: 12px 15px;
+    /* space inside cells */
+    text-align: left;
+}
+
+#main-table-header {
+    width: 100%;
+    background-color: rgb(249, 249, 151);
+    border-collapse: collapse;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+#main-table {
+    height: 100%;
+    background-color: rgb(250, 250, 240);
+    z-index: 1;
+}
+
+
+table :nth-child(1) {
+    width: 30%;
+}
+
+table :nth-child(2) {
+    width: 5%;
+}
+
+table :nth-child(3) {
+    width: 10%;
+}
+
+table :nth-child(4) {
+    width: 10%;
+}
+
+.popup-image {
+    z-index: 3;
+}
+
+.clickTrash {
+    cursor: pointer;
+    height: 5vh;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.clickTrash:hover {
+    transition: ease 0.7s;
+    translate: 5px;
+}
+
+#mainTableContainer {
+    display: flex;
+    width: 100%;
+    gap: 5vh;
+}
+
+.table-container.left {
+    width: 60%;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    height: 80vh;
+}
+
+.table-container.right {
+    width: 40%;
+}
+
+#myListTable,
+#createListTable {
+    border: 1px solid black;
+}
+
+#listItemsRow {
+    height: 40vh;
+}
+
+#listItemsInput {
+    height: 38vh;
+    width: 36vw;
+}
+
+#myListTable :nth-child(1) {
+    width: 10%;
+}
+
+#myListTable :nth-child(2) {
+    width: 10%;
+}
+
+#myListTable :nth-child(3) {
+    width: 5%;
+}

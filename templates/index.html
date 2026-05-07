@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+
+<head>
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+  <meta charset="utf-8">
+  <title>Poo-Opoly</title>
+  <link rel="icon" href="{{ url_for('static', filename='app.ico') }}" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}"> <!--css stylesheet-->
+</head>
+
+<body>
+  <input type="file" id="fileInput">
+
+  <div id="table-data" data-products='{{ all_products | tojson | safe }}'></div>
+  
+  <div id="top-banner">
+
+    <img src="{{ url_for('static', filename='app.ico') }}" height="100%" id="homeButton">
+    <h1>Woolies Catalogue Last updated 17/12/25 --- Coles Catalogue last updated 17/12/25</h1>
+
+  </div>
+
+  <div id="second-banner">
+    <form action="/search" method="GET">
+      <input name="value" type="text" placeholder="Search the Catalogues" data-searchTerm ='{{query}}' id="searchForm"> <!--name is the thing the backend uses-->
+      <button type="submit">Search!</button>
+    </form>
+    <h2>Or</h2>
+    <form action="/my-shopping-list" method="GET">
+      <button type="submit">View My Shopping List</button>
+    </form>
+
+    <form action="/my-search-lists" method="GET">
+      <button type="submit">View My Search Lists</button>
+    </form>
+
+    <div id="modeSelect">
+      <label for="mode">Display Mode:</label> 
+      <select id="mode" name="mode">
+        <option value="table">Table</option>
+        <option value="widgets">Widgets</option>
+      </select>
+    </div>
+  </div>
+
+  <hr>
+
+  <div id="main-table-container">
+
+    <table id="main-table">
+      <thead id="main-table-header">
+        <tr>
+          <th id="productButton">Product</th>
+          <th id="priceButton">Price</th>
+          <th>Quantifier</th>
+          <th id="discountButton">Discount</th>
+          <th id="supermarketButton">Supermarket</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        {% for row in all_products %}
+        <tr class="selectable" data-image="{{ row[5] }}">
+          <!--inlclude the image urls as data in the html that isn't displayed-->
+
+          <td class="selectable-button-wrapper">{{ row[0] }}</td>
+          <td>{{ row[1] }}</td>
+          <td>{{ row[2] }}</td>
+          <td>{{ row[3] }}</td>
+          <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+  </div>
+
+
+  <script src="{{ url_for('static', filename='rowLogic.js') }}"></script>
+  <script src="{{ url_for('static', filename='homeButton.js') }}"></script>
+  <script src="{{ url_for('static', filename='sortingButtons.js') }}"></script>
+  <script src="{{ url_for('static', filename='localStorage.js') }}"></script>
+  <script src="{{ url_for('static', filename='widgetMode.js') }}"></script>
+  <script>
+    function Test(){
+      console.log("testing");
+    }
+  </script>
+</body>
+
+</html>
